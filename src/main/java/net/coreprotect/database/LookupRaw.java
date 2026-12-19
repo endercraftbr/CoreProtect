@@ -450,6 +450,12 @@ public class LookupRaw extends Queue {
                 }
             }
 
+            // EnderCraft: a:broken-item traz somente as quebras da tabela de itens
+            if (actionList.contains(12)) {
+                action = String.valueOf(ItemLogger.ITEM_BREAK);
+                validAction = true;
+            }
+
             if (restrictWorld) {
                 int wid = WorldUtils.getWorldId(location.getWorld().getName());
                 queryBlock = queryBlock + " wid=" + wid + " AND";

@@ -116,6 +116,10 @@ public class ActionParser {
                         result.add(11);
                         result.add(0);
                     }
+                    else if (argument.equals("broken-item")) {
+                        result.add(11); // item
+                        result.add(12); // item-break only
+                    }
                     else if (argument.equals("item") || argument.equals("items")) {
                         result.add(11);
                     }

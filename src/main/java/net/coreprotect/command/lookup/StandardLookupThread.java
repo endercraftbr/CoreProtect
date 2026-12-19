@@ -317,7 +317,7 @@ public class StandardLookupThread implements Runnable {
                                     tag = (daction == 0 ? Color.GREEN + "+" : Color.RED + "-");
                                 }
 
-                                Chat.sendComponent(player, timeago + " " + tag + " " + Phrase.build(Phrase.LOOKUP_CONTAINER, Color.DARK_AQUA + rbd + dplayer + Color.WHITE + rbd, "x" + amount, ChatUtils.createTooltip(Color.DARK_AQUA + rbd + dname, tooltip) + Color.WHITE, selector));
+                                Chat.sendComponent(player, timeago + " " + tag + " " + Phrase.build(daction == ItemLogger.ITEM_BREAK ? Phrase.LOOKUP_ITEM_BREAK : Phrase.LOOKUP_CONTAINER, Color.DARK_AQUA + rbd + dplayer + Color.WHITE + rbd, "x" + amount, ChatUtils.createTooltip(Color.DARK_AQUA + rbd + dname, tooltip) + Color.WHITE, selector));
                                 PluginChannelListener.getInstance().sendData(player, Integer.parseInt(time), Phrase.LOOKUP_CONTAINER, selector, dplayer, dname, amount, dataX, dataY, dataZ, wid, rbd, true, tag.contains("+"));
                             }
                         }
@@ -388,7 +388,12 @@ public class StandardLookupThread implements Runnable {
                                     byte[] metadata = data[11] == null ? null : data[11].getBytes(StandardCharsets.ISO_8859_1);
                                     String tooltip = ItemUtils.getEnchantments(metadata, dtype, amount);
 
-                                    if (daction == 2 || daction == 3) {
+                                    if (actions.contains(11) && daction == ItemLogger.ITEM_BREAK) {
+                                        phrase = Phrase.LOOKUP_ITEM_BREAK;
+                                        tag = Color.RED + "-";
+                                        action = "a:broken-item";
+                                    }
+                                    else if (daction == 2 || daction == 3) {
                                         phrase = Phrase.LOOKUP_ITEM; // {picked up|dropped}
                                         selector = (daction != 2 ? Selector.FIRST : Selector.SECOND);
                                         tag = (daction != 2 ? Color.GREEN + "+" : Color.RED + "-");
