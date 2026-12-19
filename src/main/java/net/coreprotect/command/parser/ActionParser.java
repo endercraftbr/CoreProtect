@@ -120,7 +120,7 @@ public class ActionParser {
                         result.add(LookupActions.ITEM);
                         result.add(ItemTransactionActions.REMOVE);
                     }
-                    else if (argument.equals("quebra") || argument.equals("quebrado") || argument.equals("quebrados") || argument.equals("item-break")) {
+                    else if (argument.equals("broken-item")) {
                         result.add(LookupActions.ITEM);
                         result.add(LookupActions.ITEM_BREAK_ONLY);
                     }

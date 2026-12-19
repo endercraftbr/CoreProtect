@@ -395,7 +395,7 @@ public class StandardLookupThread implements Runnable {
                                     if (actions.contains(LookupActions.ITEM) && daction == ItemTransactionActions.BREAK) {
                                         phrase = Phrase.LOOKUP_ITEM_BREAK;
                                         tag = Color.RED + "-";
-                                        action = "a:quebra";
+                                        action = "a:broken-item";
                                     }
                                     else if (daction == ItemTransactionActions.DROP || daction == ItemTransactionActions.PICKUP) {
                                         phrase = Phrase.LOOKUP_ITEM; // {picked up|dropped}
