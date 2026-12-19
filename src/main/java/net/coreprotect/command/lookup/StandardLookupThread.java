@@ -321,7 +321,7 @@ public class StandardLookupThread implements Runnable {
                                     tag = (daction == ItemTransactionActions.REMOVE ? Color.GREEN + "+" : Color.RED + "-");
                                 }
 
-                                Chat.sendComponent(player, timeago + " " + tag + " " + Phrase.build(Phrase.LOOKUP_CONTAINER, Color.DARK_AQUA + rbd + dplayer + Color.WHITE + rbd, "x" + amount, ChatUtils.createTooltip(Color.DARK_AQUA + rbd + dname, tooltip) + ChatUtils.filterComponent(player.hasPermission("coreprotect.give"), ChatUtils.createGiveItemComponent(Color.GREY + "(↓)", command.getName(), itemId)) + Color.WHITE, selector));
+                                Chat.sendComponent(player, timeago + " " + tag + " " + Phrase.build(daction == ItemTransactionActions.BREAK ? Phrase.LOOKUP_ITEM_BREAK : Phrase.LOOKUP_CONTAINER, Color.DARK_AQUA + rbd + dplayer + Color.WHITE + rbd, "x" + amount, ChatUtils.createTooltip(Color.DARK_AQUA + rbd + dname, tooltip) + ChatUtils.filterComponent(player.hasPermission("coreprotect.give"), ChatUtils.createGiveItemComponent(Color.GREY + "(↓)", command.getName(), itemId)) + Color.WHITE, selector));
                                 PluginChannelListener.getInstance().sendData(player, Integer.parseInt(time), Phrase.LOOKUP_CONTAINER, selector, dplayer, dname, amount, dataX, dataY, dataZ, wid, rbd, true, tag.contains("+"));
                             }
                         }
@@ -392,7 +392,12 @@ public class StandardLookupThread implements Runnable {
                                     String tooltip = ItemUtils.getEnchantments(metadata, dtype, amount);
                                     Integer itemId = ItemUtils.makeGivableItem(ItemUtils.getItemStack(metadata, dtype, amount));
 
-                                    if (daction == ItemTransactionActions.DROP || daction == ItemTransactionActions.PICKUP) {
+                                    if (actions.contains(LookupActions.ITEM) && daction == ItemTransactionActions.BREAK) {
+                                        phrase = Phrase.LOOKUP_ITEM_BREAK;
+                                        tag = Color.RED + "-";
+                                        action = "a:quebra";
+                                    }
+                                    else if (daction == ItemTransactionActions.DROP || daction == ItemTransactionActions.PICKUP) {
                                         phrase = Phrase.LOOKUP_ITEM; // {picked up|dropped}
                                         selector = (daction != ItemTransactionActions.DROP ? Selector.FIRST : Selector.SECOND);
                                         tag = (daction != ItemTransactionActions.DROP ? Color.GREEN + "+" : Color.RED + "-");

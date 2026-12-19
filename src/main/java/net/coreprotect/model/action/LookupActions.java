@@ -14,6 +14,8 @@ public final class LookupActions {
     public static final int USERNAME = 9;
     public static final int SIGN = 10;
     public static final int ITEM = 11;
+    /** EnderCraft: busca só de itens quebrados (sempre junto com ITEM). */
+    public static final int ITEM_BREAK_ONLY = 12;
 
     private LookupActions() {
         throw new IllegalStateException("Model class");

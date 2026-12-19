@@ -473,6 +473,12 @@ public class LookupRaw extends Queue {
                 }
             }
 
+            // EnderCraft: a:quebra traz somente as quebras da tabela de itens
+            if (actionList.contains(LookupActions.ITEM_BREAK_ONLY)) {
+                action = String.valueOf(ItemTransactionActions.BREAK);
+                validAction = true;
+            }
+
             if (restrictWorld) {
                 int wid = WorldUtils.getWorldId(location.getWorld().getName());
                 queryBlock = queryBlock + " wid=" + wid + " AND";
